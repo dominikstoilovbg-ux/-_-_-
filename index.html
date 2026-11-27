@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редакция AI · Класификатор на новини</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-accent="default">
+  <!-- Ambient dynamic background mesh -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="brandHome" aria-label="Редакция AI начало">
+        <div class="brand-mark">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.8" opacity="0.35"/>
+            <path d="M8 10.5H20M8 14.5H16.5M8 18.5H13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="19.5" cy="18" r="2.6" fill="var(--brand-dot)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Редакция <span class="brand-accent">AI</span></span>
+          <span class="brand-sub">Класификатор на новини</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Раздели">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="analyzer">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5L12.1 7.4L17.5 8L13.5 11.6L14.6 17L10 14.3L5.4 17L6.5 11.6L2.5 8L7.9 7.4L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Анализатор</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="metrics">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 16.5V10.5M8 16.5V6.5M12.5 16.5V9M17 16.5V3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Метрики</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="dataset">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3.5" width="14" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="10" width="14" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Датасет</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="history">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.2V10L12.7 11.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>История</span>
+          <span class="tab-badge" id="historyCount">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="status-pill" id="modelStatusPill" title="Състояние на модела">
+          <span class="status-dot"></span>
+          <span id="modelStatusText">Зареждане…</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" title="Смяна на тема (тъмна / светла)" aria-label="Смяна на тема">
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none">
+            <path d="M15.8 12.6A6.5 6.5 0 017.4 4.2a6.8 6.8 0 108.4 8.4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: ANALYZER ==================== -->
+    <section class="tab-panel active" id="tab-analyzer" role="tabpanel">
+      <div class="hero-strip">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-pulse"></span>
+            Multinomial Naive Bayes + Лексикон по ключови думи
+          </div>
+          <h1>Интелигентна класификация на български новини</h1>
+          <p class="hero-desc">
+            Поставете заглавие или цяла статия, за да видите мигновено прогнозата на хибридния модел,
+            вероятностите по категории, разпознатите ключови думи и най-влиятелните n-грами.
+          </p>
+        </div>
+        <div class="category-legend" aria-label="Поддържани категории">
+          <div class="legend-chip cat-sport">
+            <span class="legend-dot"></span>
+            <span>Спорт</span>
+          </div>
+          <div class="legend-chip cat-tech">
+            <span class="legend-dot"></span>
+            <span>Технологии</span>
+          </div>
+          <div class="legend-chip cat-culture">
+            <span class="legend-dot"></span>
+            <span>Култура</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Workspace Split -->
+      <div class="workspace-grid">
+        <!-- Left: Input Composer & Highlights -->
+        <div class="stack-col">
+          <div class="card composer-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2>Текст на новината</h2>
+                <span class="mono-meta" id="textStats">0 думи · 0 символа</span>
+              </div>
+              <div class="composer-tools">
+                <label class="toggle-switch" title="Автоматична класификация при писане">
+                  <input type="checkbox" id="liveModeToggle" checked />
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">На живо</span>
+                </label>
+                <button class="ghost-btn" id="clearBtn" type="button">Изчисти</button>
+              </div>
+            </div>
+
+            <div class="textarea-wrap">
+              <textarea
+                id="articleInput"
+                rows="6"
+                placeholder="Въведете или поставете новина на български език... Например: „Българският тенисист спечели финала след драматичен тайбрек.“"
+                spellcheck="false"
+              ></textarea>
+              <div class="textarea-hint">
+                <kbd>Ctrl</kbd> + <kbd>Enter</kbd> за анализ
+              </div>
+            </div>
+
+            <!-- Quick Examples -->
+            <div class="examples-block">
+              <div class="section-mini-label">Бързи примери за тест</div>
+              <div class="examples-chips" id="exampleChips"></div>
+            </div>
+
+            <!-- Hyperparameter Controls -->
+            <div class="controls-bar">
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="kwWeightSlider">Тегло на ключови думи</label>
+                  <span class="mono-value" id="kwWeightVal">35%</span>
+                </div>
+                <input type="range" id="kwWeightSlider" min="0" max="1" step="0.05" value="0.35" />
+                <div class="slider-sub">
+                  <span>Само Naive Bayes</span>
+                  <span id="nbWeightSub">NB: 65%</span>
+                  <span>Само ключови</span>
+                </div>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="alphaSlider">Лапласово изглаждане (α)</label>
+                  <span class="mono-value" id="alphaVal">1.00</span>
+                </div>
+                <input type="range" id="alphaSlider" min="0.1" max="3.0" step="0.1" value="1.0" />
+                <div class="slider-sub">
+                  <span>0.1 (по-остро)</span>
+                  <span>1.0 (стандарт)</span>
+                  <span>3.0 (по-гладко)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="composer-footer">
+              <button class="secondary-btn" id="resetParamsBtn" type="button">Стандартни параметри</button>
+              <button class="primary-btn" id="classifyBtn" type="button">
+                <span>Класифицирай</span>
+                <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Highlighted Text Inspector -->
+          <div class="card highlight-card hidden" id="highlightCard">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Открити ключови сигнали в текста</h3>
+                <span class="mono-meta" id="highlightCount">0 съвпадения</span>
+              </div>
+            </div>
+            <div class="highlighted-text" id="highlightedText"></div>
+            <div class="highlight-legend" id="highlightLegend"></div>
+          </div>
+        </div>
+
+        <!-- Right: Hero Verdict -->
+        <div class="stack-col">
+          <div class="card verdict-card" id="verdictCard">
+            <div class="verdict-empty" id="verdictEmpty">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.35"/>
+                  <path d="M22 26H42M22 33H36M22 40H30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+                  <circle cx="42" cy="40" r="4" fill="var(--accent-primary)"/>
+                </svg>
+              </div>
+              <h3>Готов за анализ</h3>
+              <p>Изберете един от примерите вляво или напишете своя новина, за да видите детайлната класификация.</p>
+            </div>
+
+            <div class="verdict-content hidden" id="verdictContent">
+              <div class="verdict-top">
+                <div class="verdict-meta">
+                  <span class="verdict-kicker">Крайна прогноза · Хибриден модел</span>
+                  <div class="verdict-category-row">
+                    <div class="verdict-icon" id="verdictIcon"></div>
+                    <div class="verdict-label" id="verdictLabel">—</div>
+                  </div>
+                  <p class="verdict-summary" id="verdictSummary"></p>
+                </div>
+
+                <!-- SVG Confidence Ring -->
+                <div class="confidence-ring-wrap" title="Увереност на хибридния модел">
+                  <svg class="confidence-ring" viewBox="0 0 112 112">
+                    <circle class="ring-track" cx="56" cy="56" r="46" />
+                    <circle class="ring-progress" id="ringProgress" cx="56" cy="56" r="46" />
+                  </svg>
+                  <div class="ring-center">
+                    <span class="ring-value" id="ringValue">0%</span>
+                    <span class="ring-caption">увереност</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verdict-bars-section">
+                <div class="section-mini-label">Вероятностно разпределение</div>
+                <div class="prob-bars" id="hybridProbBars"></div>
+              </div>
+
+              <div class="verdict-badges" id="verdictBadges"></div>
+            </div>
+          </div>
+
+          <!-- Quick Model Agreement Card -->
+          <div class="card mini-insight-card hidden" id="insightCard">
+            <div class="insight-row">
+              <div class="insight-item">
+                <span class="insight-label">Консенсус между моделите</span>
+                <strong class="insight-value" id="agreementValue">—</strong>
+              </div>
+              <div class="insight-divider"></div>
+              <div class="insight-item">
+                <span class="insight-label">Разпознати n-грами (NB)</span>
+                <strong class="insight-value mono-value" id="matchedNgramsValue">0</strong>
+              </div>
+              <div class="insight-divider"></div>
+              <div class="insight-item">
+                <span class="insight-label">Режим на хибрида</span>
+                <strong class="insight-value" id="hybridModeValue">Ансамбъл</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Model Breakdown -->
+      <div class="models-breakdown hidden" id="modelsBreakdown">
+        <div class="section-heading">
+          <h3>Сравнение на трите класификатора</h3>
+          <span class="section-sub">Прозрачен поглед върху решението на всеки модел</span>
+        </div>
+
+        <div class="models-grid">
+          <!-- Hybrid -->
+          <article class="card model-card">
+            <div class="model-card-head">
+              <div>
+                <span class="model-tag">Ансамбъл</span>
+                <h4>Хибриден модел</h4>
+              </div>
+              <span class="cat-pill" id="hybCardPred">—</span>
+            </div>
+            <div class="prob-bars compact" id="hybCardBars"></div>
+            <div class="model-card-foot">
+              <div class="formula-box" id="hybridFormulaBox">
+                P = 0.35 · P<sub>kw</sub> + 0.65 · P<sub>NB</sub>
+              </div>
+            </div>
+          </article>
+
+          <!-- Naive Bayes -->
+          <article class="card model-card">
+            <div class="model-card-head">
+              <div>
+                <span class="model-tag">Вероятностен</span>
+                <h4>Multinomial Naive Bayes</h4>
+              </div>
+              <span class="cat-pill" id="nbCardPred">—</span>
+            </div>
+            <div class="prob-bars compact" id="nbCardBars"></div>
+            <div class="model-card-foot">
+              <div class="section-mini-label">Най-влиятелни признаци (log-odds)</div>
+              <div class="feature-list" id="nbFeatureList"></div>
+            </div>
+          </article>
+
+          <!-- Keyword -->
+          <article class="card model-card">
+            <div class="model-card-head">
+              <div>
+                <span class="model-tag">Лексикон</span>
+                <h4>Ключови думи</h4>
+              </div>
+              <span class="cat-pill" id="kwCardPred">—</span>
+            </div>
+            <div class="prob-bars compact" id="kwCardBars"></div>
+            <div class="model-card-foot">
+              <div class="section-mini-label">Съвпаднали ключови думи и тегла</div>
+              <div class="kw-pills-wrap" id="kwMatchesList"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: METRICS ==================== -->
+    <section class="tab-panel" id="tab-metrics" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Оценка и производителност на моделите</h2>
+          <p>Резултати от стратифицирана 5-кратна крос-валидация и holdout тестова извадка (20%).</p>
+        </div>
+        <button class="secondary-btn" id="refreshMetricsBtn" type="button">Обнови метриките</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="metricsKpis">
+        <div class="card kpi-card">
+          <span class="kpi-label">Най-добра CV точност</span>
+          <strong class="kpi-value" id="kpiAccuracy">—</strong>
+          <span class="kpi-sub" id="kpiAccuracySub">5-fold крос-валидация</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Най-добър Macro F1</span>
+          <strong class="kpi-value" id="kpiF1">—</strong>
+          <span class="kpi-sub">Балансиран резултат</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Обучаващ корпус</span>
+          <strong class="kpi-value" id="kpiDataset">—</strong>
+          <span class="kpi-sub" id="kpiSplitSub">train / test</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Речник на Naive Bayes</span>
+          <strong class="kpi-value" id="kpiVocab">—</strong>
+          <span class="kpi-sub">уникални униграми и биграми</span>
+        </div>
+      </div>
+
+      <!-- CV Leaderboard -->
+      <div class="card table-card">
+        <div class="card-header">
+          <h3>5-кратна стратифицирана крос-валидация</h3>
+          <span class="mono-meta" id="metricsParamsBadge">alpha=1.00 · kw=0.35</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Модел</th>
+                <th>Средна точност</th>
+                <th>Среден Macro F1</th>
+                <th>Мин – Макс точност</th>
+                <th>Holdout (20%)</th>
+              </tr>
+            </thead>
+            <tbody id="cvTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Confusion Matrix & Per-Class Breakdown -->
+      <div class="metrics-split">
+        <div class="card">
+          <div class="card-header">
+            <h3>Матрица на объркванията</h3>
+            <div class="segmented" id="cmModelSwitch">
+              <button class="seg-btn active" data-model="hybrid" type="button">Хибриден</button>
+              <button class="seg-btn" data-model="naive_bayes" type="button">Naive Bayes</button>
+              <button class="seg-btn" data-model="keyword" type="button">Ключови</button>
+            </div>
+          </div>
+          <p class="card-note">Редове = истинска категория · Колони = предсказана категория</p>
+          <div id="confusionMatrixWrap" class="cm-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Метрики по категории</h3>
+            <span class="mono-meta" id="perClassModelName">Хибриден модел</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>Категория</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-score</th>
+                  <th>Брой</th>
+                </tr>
+              </thead>
+              <tbody id="perClassBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Informative Features -->
+      <div class="section-heading">
+        <h3>Най-информативни признаци (Multinomial Naive Bayes)</h3>
+        <span class="section-sub">Log-odds тегло на думите и биграмите спрямо останалите категории</span>
+      </div>
+      <div class="top-features-grid" id="topFeaturesGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: DATASET ==================== -->
+    <section class="tab-panel" id="tab-dataset" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Корпус от български статии</h2>
+          <p>Разгледайте обучаващия набор или добавете нова статия за мигновено преобучение на модела.</p>
+        </div>
+        <button class="primary-btn" id="toggleAddFormBtn" type="button">
+          <span>+ Добави статия</span>
+        </button>
+      </div>
+
+      <!-- Add Custom Article Form -->
+      <div class="card add-article-card hidden" id="addArticleCard">
+        <div class="card-header">
+          <h3>Добавяне на нова статия и преобучение</h3>
+          <button class="ghost-btn" id="closeAddFormBtn" type="button">Затвори</button>
+        </div>
+        <form id="addArticleForm" class="add-form">
+          <div class="form-row">
+            <div class="form-field grow">
+              <label for="newArticleText">Текст на статията</label>
+              <textarea id="newArticleText" rows="3" required placeholder="Въведете поне 10 символа..."></textarea>
+            </div>
+            <div class="form-field side">
+              <label for="newArticleLabel">Категория</label>
+              <select id="newArticleLabel" required>
+                <option value="спорт">Спорт</option>
+                <option value="технологии">Технологии</option>
+                <option value="култура">Култура</option>
+              </select>
+              <button class="primary-btn full" type="submit">Добави и преобучи</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="card filter-card">
+        <div class="filter-pills" id="datasetFilters">
+          <button class="filter-pill active" data-cat="all" type="button">Всички <span class="pill-num" id="countAll">0</span></button>
+          <button class="filter-pill" data-cat="спорт" type="button">Спорт <span class="pill-num" id="countSport">0</span></button>
+          <button class="filter-pill" data-cat="технологии" type="button">Технологии <span class="pill-num" id="countTech">0</span></button>
+          <button class="filter-pill" data-cat="култура" type="button">Култура <span class="pill-num" id="countCulture">0</span></button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" id="datasetSearch" placeholder="Търсене по ключова дума в статиите…" />
+        </div>
+      </div>
+
+      <div class="dataset-grid" id="datasetGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: HISTORY ==================== -->
+    <section class="tab-panel" id="tab-history" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>История на анализите</h2>
+          <p>Всички класифицирани текстове от текущата сесия.</p>
+        </div>
+        <button class="secondary-btn" id="clearHistoryBtn" type="button">Изчисти историята</button>
+      </div>
+
+      <div class="history-list" id="historyList">
+        <div class="card empty-history">
+          <p>Все още няма запазени анализи в тази сесия. Класифицирайте новина в раздел „Анализатор“.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Редакция AI · Чист Python без външни зависимости</span>
+      <span class="mono-meta">Multinomial Naive Bayes · Weighted Lexicon · Hybrid Ensemble</span>
+    </div>
+  </footer>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
